@@ -54,36 +54,36 @@ Traditional chatbots rely on static pattern matching or simple single-prompt com
 ```mermaid
 flowchart LR
     subgraph WhatsApp Environment
-        A[📱 User WhatsApp]
+        A["📱 User WhatsApp"]
     end
 
     subgraph Messaging Gateway
-        B[⚡ Twilio Webhook]
+        B["⚡ Twilio Webhook"]
     end
 
     subgraph n8n Agentic Orchestrator
-        C[📥 Webhook Node]
-        D[🤖 AI Agent Node]
-        E[🧠 Simple Memory]
-        F[✨ Gemini 2.5 Flash Lite]
-        G[📊 Google Sheets Tool]
-        H[📤 HTTP Request Node]
+        C["📥 Webhook Node"]
+        D["🤖 AI Agent Node"]
+        E["🧠 Simple Memory"]
+        F["✨ Gemini 2.5 Flash Lite"]
+        G["📊 Google Sheets Tool"]
+        H["📤 HTTP Request Node"]
     end
 
     subgraph Database
-        I[📄 Google Sheets Database]
+        I["📄 Google Sheets Database"]
     end
 
-    A -->|1. Incoming Text Message| B
-    B -->|2. HTTP POST Ingestion| C
-    C -->|3. User Message Payload| D
-    D <--->|Context History| E
-    D <--->|Agentic Reasoning & LLM Loop| F
-    D -->|4. Tool Execution Trigger| G
-    G -->|5. Append Structured Row| I
-    D -->|6. Natural Language Reply Payload| H
-    H -->|7. REST API Call| B
-    B -->|8. WhatsApp Message Delivery| A
+    A -->|"1. Incoming Text Message"| B
+    B -->|"2. HTTP POST Ingestion"| C
+    C -->|"3. User Message Payload"| D
+    D <--->|"Context History"| E
+    D <--->|"Agentic Reasoning & LLM Loop"| F
+    D -->|"4. Tool Execution Trigger"| G
+    G -->|"5. Append Structured Row"| I
+    D -->|"6. Natural Language Reply Payload"| H
+    H -->|"7. REST API Call"| B
+    B -->|"8. WhatsApp Message Delivery"| A
 ```
 
 ---
@@ -226,13 +226,13 @@ The next development phase introduces an automated **Proactive Reminder Dispatch
 
 ```mermaid
 flowchart TD
-    A[⏰ n8n CRON Trigger Node (Daily at 08:00 AM)] --> B[🔍 Query Google Sheets Node]
-    B --> C{Match Date == Today & Status == Pending?}
-    C -- Yes --> D[⚡ Format Reminder Payload]
-    D --> E[📤 HTTP Request Node to Twilio]
-    E --> F[📱 Dispatch WhatsApp Reminder to User]
-    F --> G[✏️ Update Status to 'Sent' in Google Sheets]
-    C -- No --> H[⏹️ End Execution]
+    A["⏰ n8n CRON Trigger Node (Daily at 08:00 AM)"] --> B["🔍 Query Google Sheets Node"]
+    B --> C{"Match Date == Today & Status == Pending?"}
+    C -- "Yes" --> D["⚡ Format Reminder Payload"]
+    D --> E["📤 HTTP Request Node to Twilio"]
+    E --> F["📱 Dispatch WhatsApp Reminder to User"]
+    F --> G["✏️ Update Status to 'Sent' in Google Sheets"]
+    C -- "No" --> H["⏹️ End Execution"]
 ```
 
 ### Key Milestone Capabilities for Phase 2:
